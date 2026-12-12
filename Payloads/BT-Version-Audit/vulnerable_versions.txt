@@ -1,0 +1,35 @@
+# ======================================================================
+#  Known-vulnerable Bluetooth list for BT-Version-Audit
+#  One rule per line, 5 fields separated by |
+#
+#  RADIO | CHIP MAKER | BT VERSIONS | CVE | WHAT IT MEANS / WHAT TO DO
+#
+#  RADIO       classic = regular Bluetooth, le = Bluetooth Low Energy, any = both
+#  CHIP MAKER  text found in the chip maker's name (not case-sensitive), * = any maker
+#  BT VERSIONS range like 4.0-5.0, * = any version
+#
+#  A match means "POSSIBLY affected": a patched firmware can still report
+#  the same version. Check the vendor's advisory and update the firmware or
+#  driver of any flagged device. Lines starting with # are ignored.
+#  Add your own rules at the bottom.
+# ======================================================================
+
+# --- Bluetooth spec flaws (based on Bluetooth version) ---
+classic|*|1.0-5.1|CVE-2019-9506|KNOB: weak encryption key can be forced. Update device firmware/driver.
+classic|*|1.0-5.2|CVE-2020-10135|BIAS: attacker can impersonate a paired device. Update device firmware/driver.
+any|*|4.2-5.0|CVE-2020-15802|BLURtooth: pairing keys can be overwritten. Update firmware or replace device.
+any|*|2.1-5.0|CVE-2018-5383|Invalid-curve pairing attack can expose keys. Update device firmware/driver.
+le|*|4.0-4.1|ADVISORY|Old BLE (4.1 or older) has no LE Secure Connections pairing. Plan to replace.
+
+# --- Chip-maker flaws: SweynTooth (BLE) ---
+le|cypress|*|CVE-2019-16336|SweynTooth length overflow: crash or code execution. Update chip SDK/firmware.
+le|cypress|*|CVE-2019-17061|SweynTooth LLID deadlock: device can be frozen. Update firmware.
+le|nxp|*|CVE-2019-17060|SweynTooth LLID deadlock: device can be frozen. Update firmware.
+le|dialog|*|CVE-2019-17518|SweynTooth silent length overflow: device crash. Update firmware.
+le|texas instruments|*|CVE-2019-17520|SweynTooth public key crash: device restarts. Update BLE stack.
+le|telink|*|CVE-2019-19194|SweynTooth zero LTK: pairing security can be bypassed. Update firmware.
+
+# --- Chip-maker flaws: BrakTooth (Classic) ---
+classic|espressif|*|CVE-2021-28139|BrakTooth: remote code execution on ESP32. Update ESP-IDF firmware.
+
+# --- Add your own rules below this line ---
